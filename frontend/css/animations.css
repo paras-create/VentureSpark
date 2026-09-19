@@ -1,0 +1,66 @@
+@keyframes appleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes appleShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes dotPulse {
+  0%, 20% { content: '.'; }
+  40% { content: '..'; }
+  60%, 100% { content: '...'; }
+}
+
+.dots {
+  display: inline-block;
+  width: 14px;
+  text-align: left;
+  animation: dotPulse 1.4s infinite;
+}
+
+/* Apple iOS/macOS 8-blade spinner */
+.apple-spinner {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 16px;
+}
+
+.apple-spinner .spinner-blade {
+  position: absolute;
+  left: 44.5%;
+  top: 37%;
+  width: 10%;
+  height: 25%;
+  border-radius: 50%/20%;
+  background-color: #8E8E93;
+  animation: appleBladeSpin 1s linear infinite;
+  transform-origin: center -100%;
+}
+
+.apple-spinner .spinner-blade:nth-child(1) { transform: rotate(0deg); animation-delay: -1.0s; }
+.apple-spinner .spinner-blade:nth-child(2) { transform: rotate(45deg); animation-delay: -0.875s; }
+.apple-spinner .spinner-blade:nth-child(3) { transform: rotate(90deg); animation-delay: -0.75s; }
+.apple-spinner .spinner-blade:nth-child(4) { transform: rotate(135deg); animation-delay: -0.625s; }
+.apple-spinner .spinner-blade:nth-child(5) { transform: rotate(180deg); animation-delay: -0.5s; }
+.apple-spinner .spinner-blade:nth-child(6) { transform: rotate(225deg); animation-delay: -0.375s; }
+.apple-spinner .spinner-blade:nth-child(7) { transform: rotate(270deg); animation-delay: -0.25s; }
+.apple-spinner .spinner-blade:nth-child(8) { transform: rotate(315deg); animation-delay: -0.125s; }
+
+@keyframes appleBladeSpin {
+  0% { opacity: 0.85; }
+  100% { opacity: 0.15; }
+}

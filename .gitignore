@@ -1,0 +1,19 @@
+# Environment variables and secrets
+.env
+.env.local
+*.env
+
+# Maven build artifacts
+backend/target/
+**/target/
+*.class
+
+# Java / IDE files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml

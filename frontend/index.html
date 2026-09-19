@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VentureSpark — AI Startup Validator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Apple-inspired Translucent Navbar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="#" class="nav-logo" onclick="window.switchTab('validate'); return false;">
+          <span class="logo-text">VentureSpark</span>
+        </a>
+      </div>
+
+      <!-- Segmented Navigation Control -->
+      <div class="nav-controls">
+        <div class="segmented-control">
+          <button class="segment-btn active" data-tab="validate">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            <span>Validate</span>
+          </button>
+          <button class="segment-btn" data-tab="history">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>History</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <!-- Validate View -->
+    <div id="validateView" class="view active">
+      <!-- Apple Hero Section -->
+      <section class="hero">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Powered by Groq AI</span>
+        </div>
+        <h1 class="hero-title">
+          Validate your startup idea.<br>
+          <span class="hero-title-accent">In 30 seconds.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Get real customer insights, direct competitor breakdowns, and a step-by-step roadmap to build your first version.
+        </p>
+        
+        <!-- Consumer-Friendly Metrics Cards -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-num">8</span>
+            <span class="stat-label">Key Insights</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">100</span>
+            <span class="stat-label">Idea Viability Score</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">Instant</span>
+            <span class="stat-label">Fast Analysis</span>
+          </div>
+        </div>
+
+        <!-- Capability Chips -->
+        <div class="feature-pills">
+          <span class="pill">Problem Solved</span>
+          <span class="pill">Target Customers</span>
+          <span class="pill">Market Potential</span>
+          <span class="pill">Competitor Landscape</span>
+          <span class="pill">Risks & Challenges</span>
+          <span class="pill">How You Make Money</span>
+          <span class="pill">Action Roadmap</span>
+          <span class="pill">Viability Score</span>
+        </div>
+      </section>
+
+      <!-- Input Material Card -->
+      <div class="input-card">
+        <div class="card-header-bar">
+          <label class="input-label" for="ideaInput">Describe your startup idea</label>
+          <span class="input-sublabel">What are you building and who is it for?</span>
+        </div>
+        
+        <div class="textarea-container">
+          <textarea 
+            id="ideaInput" 
+            class="idea-textarea" 
+            placeholder="e.g. A platform that connects local farmers directly with urban households for same-day fresh organic produce delivery..." 
+            maxlength="2000"
+          ></textarea>
+        </div>
+
+        <div class="input-footer">
+          <div class="char-counter">
+            <span id="charCount">0</span> / 2000 
+            <span id="charMin" class="char-min">(min 20)</span>
+          </div>
+        </div>
+
+        <button id="validateBtn" class="validate-btn" disabled>
+          <span>Evaluate My Idea</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <div class="examples-section">
+          <span class="examples-label">Try an example:</span>
+          <div class="examples-list">
+            <button class="example-chip">
+              <span>FarmDirect: An on-demand direct marketplace connecting local farm co-ops to urban homes with zero middleman markup.</span>
+            </button>
+            <button class="example-chip">
+              <span>MindBeacon: An AI mental health and study companion built specifically to help college students cope with exam stress.</span>
+            </button>
+            <button class="example-chip">
+              <span>CloudOptima: Automated cloud audit software that detects idle server resources and cuts monthly AWS bills in half.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div id="resultsSection" class="results-section hidden">
+        <!-- Score Hero Card -->
+        <div class="score-header">
+          <div class="score-ring-container">
+            <svg class="score-ring" viewBox="0 0 120 120" width="130" height="130">
+              <circle class="ring-bg" cx="60" cy="60" r="50" />
+              <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="50" />
+            </svg>
+            <div class="score-center">
+              <span class="score-num" id="scoreNum">0</span>
+              <span class="score-label">OVERALL</span>
+            </div>
+          </div>
+          <div class="score-breakdown">
+            <div class="breakdown-header">
+              <h3 class="breakdown-title">Validation Score Breakdown</h3>
+              <span class="breakdown-badge">Score out of 100</span>
+            </div>
+            <div id="breakdownBars" class="breakdown-bars"></div>
+          </div>
+        </div>
+
+        <!-- 2-Column Responsive Analysis Grid -->
+        <div id="analysisGrid" class="analysis-grid"></div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingSection" class="loading-section hidden">
+        <div class="apple-spinner">
+          <div class="spinner-blade"></div>
+          <div class="spinner-blade"></div>
+          <div class="spinner-blade"></div>
+          <div class="spinner-blade"></div>
+          <div class="spinner-blade"></div>
+          <div class="spinner-blade"></div>
+          <div class="spinner-blade"></div>
+          <div class="spinner-blade"></div>
+        </div>
+        <p class="loading-text">Synthesizing market intelligence<span class="dots"></span></p>
+        <p class="loading-subtext">Benchmarking competitors, TAM, and defensibility vectors...</p>
+        <div class="skeleton-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- History View -->
+    <div id="historyView" class="view hidden">
+      <div class="history-header">
+        <h2 class="history-title">Evaluation History</h2>
+        <p class="history-subtitle">Review previous startup dossiers and validation metrics</p>
+      </div>
+      
+      <div class="history-search-bar">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="historySearch" class="history-search" placeholder="Search your ideas...">
+      </div>
+
+      <div id="historyList" class="history-list"></div>
+
+      <div id="historyEmpty" class="history-empty hidden">
+        <div class="empty-icon-box">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <p class="empty-title">No analyses saved yet</p>
+        <p class="empty-desc">Validate your first idea above to generate persistent records.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/validate.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

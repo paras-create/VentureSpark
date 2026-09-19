@@ -1,0 +1,59 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: venturespark-db
+    environment:
+      POSTGRES_DB: venturespark
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-venturespark}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d venturespark"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - venturespark-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: venturespark-backend
+    ports:
+      - "8080:8080"
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-venturespark}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/venturespark
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-venturespark}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: on-failure
+    networks:
+      - venturespark-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: venturespark-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - venturespark-network
+
+volumes:
+  pgdata:
+
+networks:
+  venturespark-network:
+    driver: bridge
