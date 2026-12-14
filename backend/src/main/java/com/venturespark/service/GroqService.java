@@ -40,8 +40,14 @@ public class GroqService {
     }
 
     public GroqAnalysis analyzeIdea(String idea) {
-        if (groqApiKey == null || groqApiKey.isEmpty()) {
+        String key = groqApiKey == null ? "" : groqApiKey.strip();
+        if (key.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Live AI is not configured.");
+        }
+
+        if (!key.matches("[A-Za-z0-9_-]{1,512}")) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "The Render setting needs the raw Groq key only, with no variable name or quotes.");
         }
 
         String systemPrompt = """
@@ -87,13 +93,21 @@ public class GroqService {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(groqApiUrl))
                     .timeout(Duration.ofSeconds(60))
-                    .header("Authorization", "Bearer " + groqApiKey)
+                    .header("Authorization", "Bearer " + key)
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(requestBody))
                     .build();
 
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
+            if (response.statusCode() == 401 || response.statusCode() == 403) {
+                throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
+                        "Groq refused the request. Check that the key in Render is current.");
+            }
+            if (response.statusCode() == 429) {
+                throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,
+                        "Groq rate limit reached. Try again later.");
+            }
             if (response.statusCode() != 200) {
                 throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "AI provider request failed.");
             }
@@ -106,8 +120,15 @@ public class GroqService {
 
             return objectMapper.readValue(content, GroqAnalysis.class);
 
-        } catch (IOException | InterruptedException e) {
-            throw new RuntimeException("Failed to call Groq API: " + e.getMessage(), e);
+        } catch (java.net.http.HttpTimeoutException e) {
+            throw new ResponseStatusException(HttpStatus.GATEWAY_TIMEOUT, "Groq took too long to respond. Try again.");
+        } catch (IOException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Groq returned an unreadable response or could not be reached.");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Validation was interrupted. Try again.");
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "The AI service is misconfigured.");
         }
     }
 

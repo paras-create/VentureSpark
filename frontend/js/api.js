@@ -16,7 +16,7 @@ const api = {
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      throw new Error(err.message || 'Validation failed');
+      throw new Error(err.message || err.detail || 'Validation failed');
     }
     return res.json();
   },
