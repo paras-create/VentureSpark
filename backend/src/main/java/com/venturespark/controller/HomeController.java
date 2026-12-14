@@ -9,12 +9,11 @@ import java.util.Map;
 @RestController
 public class HomeController {
 
-    @GetMapping("/")
+    @GetMapping("${venturespark.root-path:/}")
     public ResponseEntity<Map<String, Object>> root() {
         return ResponseEntity.ok(Map.of(
                 "service", "VentureSpark API",
-                "status", "UP",
-                "docs", "/api/history"
+                "status", "UP"
         ));
     }
 }

@@ -46,7 +46,7 @@ function renderResults(data) {
     ];
     breakdownBars.innerHTML = '';
     dims.forEach(dim => {
-      const val = data.scoreBreakdown[dim.key] || 0;
+      const val = Math.max(0, Math.min(100, Number(data.scoreBreakdown[dim.key]) || 0));
       const tier = getScoreTier(val);
       
       const bar = document.createElement('div');
@@ -90,7 +90,9 @@ function formatCardContent(text) {
   if (!text) return '';
   
   // Clean special characters
-  let clean = text.replace(/\?_?/g, '');
+  let clean = String(text).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[ch]);
   
   // Check for numbered points (1), 2), 3) or 1., 2., 3.)
   if (/\b[1-3][\)\.]\s+/.test(clean)) {

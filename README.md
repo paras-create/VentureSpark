@@ -148,3 +148,14 @@ docker-compose down -v       # Stop + delete database volume
 ## 📄 License
 
 MIT — build freely, validate boldly.
+
+## Render preview
+
+The Render Blueprint deploys a password-protected Spring Boot demo and a new,
+private PostgreSQL instance on Render Free. Render Free Postgres expires after
+30 days. Do not use the preview to store anything important.
+
+On the web service's **Environment** page in Render, reveal
+`VENTURESPARK_PREVIEW_PASSWORD` and sign in to the demo as `venturespark`.
+Add a free-tier `GROQ_API_KEY` as a secret on that page and select a save
+option that redeploys the service to enable live AI analysis. Never commit keys.

@@ -9,6 +9,9 @@ import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.net.URI;
+import java.time.Duration;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -33,12 +36,12 @@ public class GroqService {
 
     public GroqService(ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
-        this.httpClient = HttpClient.newHttpClient();
+        this.httpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
     }
 
     public GroqAnalysis analyzeIdea(String idea) {
         if (groqApiKey == null || groqApiKey.isEmpty()) {
-            throw new RuntimeException("Groq API Key is not configured.");
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Live AI is not configured.");
         }
 
         String systemPrompt = """
@@ -83,6 +86,7 @@ public class GroqService {
             
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(groqApiUrl))
+                    .timeout(Duration.ofSeconds(60))
                     .header("Authorization", "Bearer " + groqApiKey)
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(requestBody))
@@ -91,7 +95,7 @@ public class GroqService {
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
             if (response.statusCode() != 200) {
-                throw new RuntimeException("Groq API returned an error: " + response.statusCode() + " " + response.body());
+                throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "AI provider request failed.");
             }
 
             JsonNode rootNode = objectMapper.readTree(response.body());

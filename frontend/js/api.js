@@ -1,10 +1,17 @@
 const API_BASE = '/api';
 
+async function mutationHeaders() {
+  const res = await fetch(`${API_BASE}/csrf`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Session unavailable. Please reload and sign in.');
+  const { header, token } = await res.json();
+  return header && token ? { [header]: token } : {};
+}
+
 const api = {
   async validate(idea) {
     const res = await fetch(`${API_BASE}/validate`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...await mutationHeaders() },
       body: JSON.stringify({ idea })
     });
     if (!res.ok) {
@@ -27,7 +34,7 @@ const api = {
   },
   
   async deleteById(id) {
-    const res = await fetch(`${API_BASE}/history/${id}`, { method: 'DELETE' });
+    const res = await fetch(`${API_BASE}/history/${id}`, { method: 'DELETE', headers: await mutationHeaders() });
     if (!res.ok) throw new Error('Failed to delete');
   }
 };

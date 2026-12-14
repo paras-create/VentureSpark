@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: venturespark-preview
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: VENTURESPARK_PREVIEW_PASSWORD
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase:
+          name: venturespark-preview-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: venturespark-preview-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: venturespark-preview-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: venturespark-preview-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: venturespark-preview-db
+          property: password
+
+databases:
+  - name: venturespark-preview-db
+    plan: free
+    region: singapore
+    ipAllowList: []
