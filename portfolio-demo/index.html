@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="VentureSpark portfolio demo. Explore sample startup assessments without signing in.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>VentureSpark | Portfolio Demo</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="animations.css">
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="results.js"></script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header class="demo-nav">
+  <a href="./" class="nav-logo"><span class="logo-text">VentureSpark</span></a>
+  <a class="demo-source" href="https://github.com/paras-create/VentureSpark">GitHub source <span aria-hidden="true">↗</span></a>
+</header>
+<main class="main-content demo-main">
+  <section class="hero demo-hero" aria-labelledby="demo-title">
+    <div class="hero-badge"><span class="badge-dot"></span><span>Interactive portfolio demo</span></div>
+    <h1 class="hero-title" id="demo-title">VentureSpark<br><span class="hero-title-accent">Startup idea validator</span></h1>
+    <p class="hero-subtitle">A full-stack project that turns a startup idea into a structured assessment: who it serves, what to test, and what to build first.</p>
+    <div class="feature-pills" aria-label="Full app tech stack"><span class="pill">Java</span><span class="pill">Spring Boot REST API</span><span class="pill">Groq</span><span class="pill">PostgreSQL</span><span class="pill">Docker</span></div>
+  </section>
+  <section class="input-card demo-input" aria-labelledby="try-title">
+    <p class="demo-kicker">01 / Try the workflow</p>
+    <h2 id="try-title">Pick a sample startup idea</h2>
+    <p class="demo-sub">This public demo uses prewritten sample analyses. It doesn’t call the AI API, collect submissions, or access private history.</p>
+    <div class="demo-options" role="group" aria-label="Sample startup ideas">
+      <button class="example-chip demo-option" data-sample="study" type="button" aria-pressed="true"><strong>StudyCircle</strong><span>Campus study partner matching</span></button>
+      <button class="example-chip demo-option" data-sample="cloud" type="button" aria-pressed="false"><strong>CloudOptima</strong><span>Unused cloud resource alerts</span></button>
+    </div>
+    <p id="ideaText" class="demo-prompt" aria-live="polite"></p>
+    <button id="showSample" class="validate-btn active" type="button"><span>View sample analysis</span> <span aria-hidden="true">→</span></button>
+  </section>
+  <section id="resultsSection" class="results-section hidden" aria-labelledby="resultTitle">
+    <p class="demo-kicker">02 / Illustrative results</p>
+    <h2 id="resultTitle" tabindex="-1">Sample analysis</h2>
+    <p class="demo-sub">Example scores are illustrative, not market research or investment advice.</p>
+    <div class="score-header">
+      <div class="score-ring-container" aria-hidden="true">
+        <svg class="score-ring" viewBox="0 0 120 120" width="130" height="130"><circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring-fill" id="ringFill" cx="60" cy="60" r="50"/></svg>
+        <div class="score-center"><span class="score-num" id="scoreNum">0</span><span class="score-label">OVERALL</span></div>
+      </div>
+      <div class="score-breakdown">
+        <div class="breakdown-header"><h3 class="breakdown-title">Score breakdown</h3><span class="breakdown-badge" id="scoreSummary"></span></div>
+        <div id="breakdownBars" class="breakdown-bars"></div>
+      </div>
+    </div>
+    <div id="analysisGrid" class="analysis-grid"></div>
+  </section>
+  <section class="input-card demo-architecture" aria-labelledby="architecture-title">
+    <p class="demo-kicker">Behind the demo</p>
+    <h2 id="architecture-title">How the full app works</h2>
+    <p class="demo-sub">The browser submits an idea to a Spring Boot REST endpoint. The backend sends it to Groq, parses the structured response, and stores the analysis in PostgreSQL. Docker Compose runs the app and database locally.</p>
+    <a class="demo-source" href="https://github.com/paras-create/VentureSpark">Explore the source code <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer class="demo-footer">VentureSpark · Public portfolio demo</footer>
+</body>
+</html>
